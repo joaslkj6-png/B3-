@@ -30,7 +30,7 @@ Do not market these unfinished capabilities as available. This MVP does not prov
    ```bash
    npx wrangler d1 create b3links-db
    ```
-2. Copy the returned database ID into `wrangler.toml`, replacing `REPLACE_WITH_YOUR_D1_DATABASE_ID`.
+2. Copy the returned database ID into `wrangler.jsonc`, replacing `REPLACE_WITH_YOUR_D1_DATABASE_ID`.
 3. Apply the database schema:
    ```bash
    npx wrangler d1 execute b3links-db --remote --file=./schema.sql
@@ -47,7 +47,7 @@ Do not market these unfinished capabilities as available. This MVP does not prov
      -d '{"url":"https://example.com"}'
    ```
 
-The Worker serves `index.html` through the Workers Assets binding. The D1 database ID must be configured before deployment. This branch has not been deployed to your Cloudflare account.
+The Worker serves `index.html` through the Workers Assets binding. The D1 database ID must be configured before deployment. Workers Logs and Traces are enabled in the configuration. This branch has not been deployed to your Cloudflare account.
 
 ## Local development
 
@@ -71,5 +71,5 @@ npx wrangler dev
 - `index.html` — frontend
 - `src/index.js` — Worker API and redirects
 - `schema.sql` — D1 schema
-- `wrangler.toml` — deployment configuration
+- `wrangler.jsonc` — deployment configuration
 - `tests/` — existing browser QA utilities
