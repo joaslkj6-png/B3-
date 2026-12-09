@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>B3links – The smarter way to share</title>
+<meta name="claude:search" content="Multilingual (English, Portuguese, Spanish) landing page for B3links, a premium URL shortener with link management, analytics, QR codes and smart routing. Dark Apple-inspired design with an animated B3 logo and a URL shortening form in the hero.">
+<meta name="description" content="B3links helps you create, manage and understand every link you share. URL shortening, QR codes and link analytics in one simple platform.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0C0F;--bg2:#111318;--card:#181B21;--text:#F5F5F7;--mute:#A1A1AA;--accent:#5B8CFF;--line:rgba(255,255,255,.08);--r:18px;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B0C0F}}
+:root[data-theme="dark"]{--bg:#0B0C0F}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 Inter,-apple-system,"SF Pro Text","Segoe UI",Helvetica,Arial,sans-serif;font-feature-settings:"cv11","ss03";-webkit-font-smoothing:antialiased;animation:fade .5s var(--ease) both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+a{color:inherit;text-decoration:none;transition:color .2s}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(11,12,15,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.right{display:flex;align-items:center;gap:10px}
+/* B3 logo */
+.logo{display:flex;align-items:baseline;font-weight:700;font-size:20px;letter-spacing:-.04em}
+.b3{display:inline-flex;transition:transform .35s var(--ease)}
+.logo:hover .b3{transform:translateY(-1px)}
+.b3 span{display:inline-block;color:var(--text);background:linear-gradient(100deg,var(--text) 0 40%,var(--accent) 50%,var(--text) 60% 100%);background-size:300% 100%;background-position:0 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:b3in .9s var(--ease) both,sheen 1.5s ease-in-out 1.1s both}
+.b3 .t{margin-left:1px;animation-delay:.12s,1.25s;font-weight:600}
+.logo:hover .b3 span{animation:sheen 1.5s ease-in-out both}
+.logo:hover .b3 .t{animation-delay:.12s}
+.logo .w{margin-left:1px;font-weight:600;color:var(--mute);letter-spacing:-.02em}
+@keyframes b3in{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes sheen{from{background-position:100% 0}to{background-position:0 0}}
+.links{display:flex;gap:28px;color:var(--mute);font-size:14px}.links a:hover{color:var(--text)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;font-family:inherit;transition:transform .15s,filter .2s,background .2s}
+.btn:hover{filter:brightness(1.12);background:rgba(255,255,255,.04)}.btn:active{transform:scale(.98)}
+.btn.p{background:var(--accent);border-color:var(--accent);color:#fff}.btn.p:hover{background:var(--accent)}
+.btn.sm{height:36px;padding:0 16px;font-size:14px}
+.btn:disabled{opacity:.6;cursor:progress}
+/* language dropdown */
+.lang{position:relative}
+.menu{position:absolute;right:0;top:calc(100% + 8px);min-width:160px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 20px 50px rgba(0,0,0,.5);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s var(--ease),visibility .18s}
+.menu.on{opacity:1;visibility:visible;transform:none}
+.menu button{display:flex;width:100%;justify-content:space-between;align-items:center;background:none;border:0;color:var(--text);font:inherit;font-size:14px;padding:9px 12px;border-radius:9px;cursor:pointer;transition:background .15s}
+.menu button:hover{background:rgba(255,255,255,.06)}.menu button[aria-checked=true]{color:var(--accent)}
+/* type */
+h1,h2,h3{text-wrap:balance}
+.hero{padding:96px 0 72px;text-align:center}
+h1{font-size:clamp(42px,7.4vw,80px);line-height:1.03;letter-spacing:-.045em;margin:0 0 22px;font-weight:700}
+.sub{max-width:560px;margin:0 auto 34px;color:var(--mute);font-size:19px;line-height:1.55;text-wrap:pretty}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+/* shortener */
+.tool{max-width:680px;margin:56px auto 0;background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:0 30px 80px rgba(0,0,0,.5);text-align:left}
+.row{display:flex;gap:10px}
+.row input{flex:1;min-width:0;height:50px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:0 16px;font:inherit;font-size:16px;transition:border-color .2s}
+.row input:focus{border-color:var(--accent);outline:none}
+.msg{min-height:22px;margin:12px 4px 0;font-size:14px;color:var(--mute)}.msg.err{color:#ff8a8a}.msg.ok{color:#7ee0a5}
+.res{display:none;margin-top:14px;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.res.on{display:flex;animation:rise .35s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.res b{color:var(--accent);word-break:break-all}.res small{display:block;color:var(--mute)}
+.chk{width:16px;height:16px}.chk path{stroke:currentColor;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:20;stroke-dashoffset:20;animation:draw .35s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* sections */
+section{padding:88px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(30px,4.2vw,46px);letter-spacing:-.035em;line-height:1.08;margin:0 0 14px;font-weight:700}
+.lead{color:var(--mute);max-width:560px;margin:0 0 44px;font-size:18px;text-wrap:pretty}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:transform .25s var(--ease),border-color .25s}
+.card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.15)}
+.card h3{margin:0 0 8px;font-size:18px;letter-spacing:-.015em;font-weight:600}.card p{margin:0;color:var(--mute);font-size:15px}
+.tag{display:inline-block;margin-top:16px;font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.tag.live{color:var(--accent);border-color:rgba(91,140,255,.4)}
+.price ul{list-style:none;padding:0;margin:18px 0 0;color:var(--mute);font-size:15px;display:grid;gap:8px}
+.price li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:10px;vertical-align:middle}
+.price.hl{border-color:rgba(91,140,255,.5);background:linear-gradient(180deg,#1b2233,var(--card))}
+.note{margin-top:18px;color:var(--mute);font-size:14px}
+details{border-bottom:1px solid var(--line);padding:20px 0}summary{cursor:pointer;font-weight:600;font-size:18px;list-style:none;letter-spacing:-.01em}summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--mute)}details[open] summary::after{content:"–"}
+details[open] p{animation:rise .3s var(--ease) both}
+details p{color:var(--mute);margin:12px 0 0;max-width:640px}
+.final{text-align:center}.final .lead{margin:0 auto 28px}
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:820px){.links{display:none}.grid{grid-template-columns:1fr}.hero{padding:64px 0 48px}.row{flex-direction:column}.row .btn{width:100%}section{padding:64px 0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.b3 span{background-position:0 0}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+[hidden]{display:none!important}
+.ic{width:20px;height:20px;stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.shell{display:grid;grid-template-columns:220px 1fr;gap:40px;padding-top:36px;padding-bottom:88px;min-height:72vh}
+#side{position:sticky;top:84px;display:grid;gap:4px;align-self:start}
+#side a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:var(--mute);font-size:15px;transition:background .15s,color .15s}
+#side a:hover{background:rgba(255,255,255,.05);color:var(--text)}
+#side a[aria-current=page]{background:rgba(91,140,255,.1);color:var(--text);box-shadow:inset 0 0 0 1px rgba(91,140,255,.28)}#side a[aria-current=page] .ic,#side a.key .ic{color:var(--accent)}
+.view>*{animation:rise .3s var(--ease) both}
+.view .lead{margin-bottom:28px}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:1000px){.tgrid{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.tgrid{grid-template-columns:1fr}}.tc{position:relative;min-height:196px;padding-bottom:52px;box-shadow:0 1px 2px rgba(0,0,0,.3)}.go{position:absolute;bottom:20px;inset-inline-end:22px;color:var(--mute);transition:transform .25s var(--ease),color .2s}.tc:hover .go{color:var(--accent);transform:translateX(4px)}[dir=rtl] .go .ic{transform:scaleX(-1)}[dir=rtl] .tc:hover .go{transform:translateX(-4px)}.hubbar{display:grid;gap:14px;margin-bottom:24px}.srch{display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:0 14px;height:48px;color:var(--mute);transition:border-color .2s}.srch:focus-within{border-color:var(--accent)}.srch input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--text);font:inherit;font-size:16px}.cats{display:flex;gap:8px;flex-wrap:wrap}.cat{height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:inherit;font-size:14px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}.cat:hover{color:var(--text)}.cat[aria-pressed=true]{background:rgba(91,140,255,.12);border-color:rgba(91,140,255,.4);color:var(--text)}.none{grid-column:1/-1;color:var(--mute);padding:32px 0;text-align:center}
+.tc{display:flex;flex-direction:column;gap:6px}.tc p{flex:1}
+.ico{width:42px;height:42px;border-radius:12px;background:rgba(91,140,255,.1);color:var(--accent);display:grid;place-items:center;flex:none;margin-bottom:8px}
+.th .ico{margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips .tag{margin-top:0}
+.tag.pro{color:var(--text);border-color:rgba(255,255,255,.22)}
+.back{display:inline-flex;align-items:center;gap:4px;color:var(--mute);font-size:14px;margin-bottom:22px}.back:hover{color:var(--text)}.back .ic{width:16px;height:16px}
+[dir=rtl] .back .ic{transform:scaleX(-1)}
+.th{display:flex;gap:16px;align-items:flex-start}.th h2{margin-bottom:6px;font-size:clamp(28px,4vw,40px)}.th .lead{margin:0 0 12px}
+.panel{padding:24px}.panel h3{margin:0 0 6px}.panel p{margin:0 0 16px;color:var(--mute);font-size:15px}.panel p:last-child{margin:0}
+.qrw{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start;margin-top:28px}
+.fl{display:grid;gap:8px;font-size:14px;color:var(--mute);margin-bottom:16px}
+.fl input[type=text],.fl select,.fl textarea{background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px 14px;font:inherit;font-size:15px;transition:border-color .2s;width:100%}
+.fl input:focus,.fl select:focus,.fl textarea:focus{border-color:var(--accent);outline:none}
+.cols{display:flex;gap:10px}
+input[type=color]{width:46px;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:3px;cursor:pointer}
+.acts{display:flex;gap:10px;flex-wrap:wrap}.acts+.note{margin-top:14px}
+.qrp{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;min-height:260px;display:grid;place-items:center;color:var(--mute);text-align:center;font-size:15px}
+.qrp svg{width:100%;max-width:280px;border-radius:10px;display:block;animation:rise .4s var(--ease) both}
+.pvc{display:grid;gap:6px;padding:20px}.pvc small{color:var(--mute)}.pvc b{font-size:18px;letter-spacing:-.01em}.pvc span{color:var(--mute);font-size:15px}
+.mtools{display:none}
+[dir=rtl] .menu{right:auto;left:0}
+@media(max-width:820px){.mtools{display:inline-flex}.shell{grid-template-columns:1fr;gap:16px;padding-top:12px}#side{position:sticky;top:calc(60px + env(safe-area-inset-top,0px));z-index:4;display:flex;overflow-x:auto;background:var(--bg);padding:8px 0;scrollbar-width:none}#side a{white-space:nowrap;padding:8px 12px}.qrw{grid-template-columns:1fr}}
+@media(max-width:520px){.right>.p{display:none}}
+#app #side{background:none;border:0;backdrop-filter:none}
+@media(max-width:820px){#app #side{background:var(--bg)}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top" aria-label="B3links"><span class="b3" aria-hidden="true"><span>B</span><span class="t">3</span></span><span class="w" aria-hidden="true">links</span></a>
+  <div class="links"><a href="#tools" data-i="tl"></a><a href="#features" data-i="nf"></a><a href="#security" data-i="ns"></a><a href="#pricing" data-i="np"></a><a href="#faq" data-i="nq"></a></div>
+  <div class="right"><a class="btn sm mtools" href="#tools" data-i="tl"></a>
+    <div class="lang">
+      <button class="btn sm" id="lb" aria-haspopup="menu" aria-expanded="false"><span id="lc">EN</span>
+        <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></button>
+      <div class="menu" id="lm" role="menu" aria-label="Language"></div>
+    </div>
+    <a class="btn p sm" href="#shorten" data-i="start"></a>
+  </div>
+</div></nav>
+
+<div id="app" hidden><div class="wrap shell"><nav id="side" aria-label="Menu"></nav><div id="view" class="view"></div></div></div>
+<main id="top">
+<div class="hero"><div class="wrap">
+  <h1><span data-i="h1a"></span><br><span data-i="h1b"></span></h1>
+  <p class="sub" data-i="sub"></p>
+  <div class="cta"><a class="btn p" href="#shorten" data-i="start"></a><a class="btn" href="#features" data-i="explore"></a></div>
+  <form class="tool" id="shorten" novalidate>
+    <div class="row">
+      <input id="url" type="text" inputmode="url" autocomplete="off" data-ph="ph" aria-label="URL">
+      <button class="btn p" type="submit" id="go" data-i="shorten"></button>
+    </div>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    <div class="res" id="res">
+      <div><b id="short"></b><small id="meta"></small></div>
+      <button class="btn sm" type="button" id="copy"></button>
+    </div>
+  </form>
+</div></div>
+
+<section id="features"><div class="wrap">
+  <h2 data-i="h2f"></h2><p class="lead" data-i="leadf"></p>
+  <div class="grid">
+    <div class="card"><h3 data-i="c1t"></h3><p data-i="c1p"></p><span class="tag live" data-i="ph1"></span></div>
+    <div class="card"><h3 data-i="c2t"></h3><p data-i="c2p"></p><span class="tag" data-i="ph23"></span></div>
+    <div class="card"><h3 data-i="c3t"></h3><p data-i="c3p"></p><span class="tag" data-i="ph3"></span></div>
+    <div class="card"><h3 data-i="c4t"></h3><p data-i="c4p"></p><span class="tag" data-i="ph3"></span></div>
+    <div class="card"><h3 data-i="c5t"></h3><p data-i="c5p"></p><span class="tag" data-i="ph4"></span></div>
+    <div class="card"><h3 data-i="c6t"></h3><p data-i="c6p"></p><span class="tag" data-i="ph4"></span></div>
+  </div>
+  <p class="note" data-i="notef"></p>
+</div></section>
+
+<section id="security"><div class="wrap">
+  <h2 data-i="h2s"></h2><p class="lead" data-i="leads"></p>
+  <div class="grid">
+    <div class="card"><h3 data-i="s1t"></h3><p data-i="s1p"></p></div>
+    <div class="card"><h3 data-i="s2t"></h3><p data-i="s2p"></p></div>
+    <div class="card"><h3 data-i="s3t"></h3><p data-i="s3p"></p></div>
+  </div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <h2 data-i="h2p"></h2><p class="lead" data-i="leadp"></p>
+  <div class="grid">
+    <div class="card price"><h3>Free</h3><p data-i="fd"></p><ul data-l="fl"></ul></div>
+    <div class="card price hl"><h3>Pro</h3><p data-i="pd"></p><ul data-l="pl"></ul></div>
+    <div class="card price"><h3>Business</h3><p data-i="bd"></p><ul data-l="bl"></ul></div>
+  </div>
+  <p class="note" data-i="notep"></p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2 data-i="h2q"></h2>
+  <details><summary data-i="q1"></summary><p data-i="a1"></p></details>
+  <details><summary data-i="q2"></summary><p data-i="a2"></p></details>
+  <details><summary data-i="q3"></summary><p data-i="a3"></p></details>
+  <details><summary data-i="q4"></summary><p data-i="a4"></p></details>
+</div></section>
+
+<section class="final"><div class="wrap">
+  <h2 data-i="h2z"></h2><p class="lead" data-i="leadz"></p>
+  <a class="btn p" href="#shorten" data-i="start"></a>
+</div></section>
+</main>
+<footer id="ft"><div class="wrap"><span data-i="foot"></span><span data-i="foot2"></span></div></footer>
+
+<script>
+var T={
+en:{nf:"Features",ns:"Security",np:"Pricing",nq:"FAQ",start:"Start for free",explore:"Explore features",h1a:"Your links.",h1b:"Your world.",
+sub:"Create, manage, and understand every link you share. Everything in one beautifully simple platform.",ph:"Paste a long link",shorten:"Shorten",idle:"Paste a link to get started.",copy:"Copy",copied:"Copied",
+working:"Shortening…",ready:"Your link is ready.",created:"Created ",e_empty:"Enter a link to shorten.",e_valid:"That does not look like a valid link.",e_scheme:"Only http and https links are allowed.",e_cred:"Links with embedded credentials are not allowed.",e_domain:"Enter a full domain, such as example.com.",e_long:"That link is too long (2,048 characters maximum).",e_api:"The link service is not connected yet. It arrives in Phase 2, so no link was created.",e_copy:"Copy failed. Select the link and copy it manually.",
+h2f:"One place for every link.",leadf:"B3links is built around three ideas: create fast, organize clearly, learn from the results.",
+c1t:"Smart shortening",c1p:"Short links with random or custom aliases, expiry dates and on/off switches.",c2t:"Link management",c2p:"Tags, folders, notes, campaigns and search keep every link easy to find.",c3t:"Analytics",c3p:"Clicks by day, referrers, devices, browsers and countries where reliably available. Counts are clicks, not people.",c4t:"QR codes",c4p:"Every link gets a QR code. Change colors and style, add a logo, download PNG or SVG.",c5t:"Smart destinations",c5p:"Send mobile and desktop visitors to different places. Routing relies on request data that privacy tools can limit.",c6t:"Link health",c6p:"Periodic checks show whether a destination responds, with alerts when it stops.",
+ph1:"Phase 1 interface",ph23:"Phase 2–3",ph3:"Phase 3",ph4:"Phase 4",notef:"Tags show the build phase of each feature. Only what is marked as built works today.",
+h2s:"Private by design.",leads:"Links you create belong to you. Unsafe schemes are rejected, redirects are rate limited, and analytics avoid storing raw visitor identifiers.",s1t:"Safe URLs only",s1p:"Only http and https destinations are accepted.",s2t:"Your data stays yours",s2p:"Every request is checked against the account that owns the link.",s3t:"Abuse protection",s3p:"Rate limits and checks make phishing misuse harder.",
+h2p:"Simple pricing.",leadp:"Start free. Upgrade when your links need more.",fd:"For personal use.",pd:"For creators and marketers.",bd:"For teams.",
+fl:"Basic link shortening|Custom aliases, with limits|Basic QR codes|Basic analytics",pl:"Advanced analytics|Branded QR codes|Smart routing|Campaign comparison|Scheduled links",bl:"Shared workspaces|Advanced campaign analytics|API access|Custom domains",
+notep:"Prices are not set and payments are not active. No payment provider is connected yet.",
+h2q:"Questions",q1:"Does B3links count unique people?",a1:"No. Unique visitors are an estimate based on privacy-conscious signals, so a count never claims to be one human.",q2:"Will smart destinations always route correctly?",a2:"Not always. Routing uses the information a request provides, and VPNs or privacy settings can change it.",q3:"Can a destination go down?",a3:"Yes. Link health checks report what they last saw and alert you, but they cannot guarantee uptime.",q4:"What works today?",a4:"This is the design and shortening interface. Link creation needs the backend from Phase 2.",
+h2z:"One link. More possibilities.",leadz:"Create your first short link in seconds.",foot:"© 2026 B3links. The smarter way to share.",foot2:"Privacy · Terms · Contact"},
+pt:{nf:"Recursos",ns:"Segurança",np:"Preços",nq:"Perguntas",start:"Comece grátis",explore:"Explorar recursos",h1a:"Seus links.",h1b:"Seu mundo.",
+sub:"Crie, gerencie e entenda cada link que você compartilha. Tudo em uma plataforma lindamente simples.",ph:"Cole um link longo",shorten:"Encurtar",idle:"Cole um link para começar.",copy:"Copiar",copied:"Copiado",
+working:"Encurtando…",ready:"Seu link está pronto.",created:"Criado em ",e_empty:"Digite um link para encurtar.",e_valid:"Isso não parece um link válido.",e_scheme:"Apenas links http e https são permitidos.",e_cred:"Links com credenciais embutidas não são permitidos.",e_domain:"Digite um domínio completo, como exemplo.com.",e_long:"O link é muito longo (máximo de 2.048 caracteres).",e_api:"O serviço de links ainda não está conectado. Ele chega na Fase 2, então nenhum link foi criado.",e_copy:"Não foi possível copiar. Selecione o link e copie manualmente.",
+h2f:"Um só lugar para todos os links.",leadf:"O B3links se apoia em três ideias: criar rápido, organizar com clareza, aprender com os resultados.",
+c1t:"Encurtamento inteligente",c1p:"Links curtos com aliases aleatórios ou personalizados, datas de expiração e ativação.",c2t:"Gestão de links",c2p:"Tags, pastas, notas, campanhas e busca mantêm cada link fácil de achar.",c3t:"Análises",c3p:"Cliques por dia, origens, dispositivos, navegadores e países quando confiáveis. A contagem é de cliques, não de pessoas.",c4t:"Códigos QR",c4p:"Todo link ganha um QR code. Mude cores e estilo, adicione um logo, baixe PNG ou SVG.",c5t:"Destinos inteligentes",c5p:"Envie visitantes de celular e desktop para lugares diferentes. O roteamento depende de dados da requisição que ferramentas de privacidade podem limitar.",c6t:"Saúde dos links",c6p:"Verificações periódicas mostram se um destino responde, com alertas quando ele para.",
+ph1:"Interface da Fase 1",ph23:"Fases 2–3",ph3:"Fase 3",ph4:"Fase 4",notef:"As etiquetas mostram a fase de cada recurso. Só o que está marcado como pronto funciona hoje.",
+h2s:"Privado por princípio.",leads:"Os links que você cria são seus. Esquemas inseguros são rejeitados, redirecionamentos têm limite de uso e a análise evita guardar identificadores brutos de visitantes.",s1t:"Somente URLs seguras",s1p:"Só destinos http e https são aceitos.",s2t:"Seus dados continuam seus",s2p:"Cada requisição é verificada com a conta dona do link.",s3t:"Proteção contra abuso",s3p:"Limites e verificações dificultam o uso para phishing.",
+h2p:"Preços simples.",leadp:"Comece grátis. Evolua quando seus links precisarem de mais.",fd:"Para uso pessoal.",pd:"Para criadores e profissionais de marketing.",bd:"Para equipes.",
+fl:"Encurtamento básico|Aliases personalizados, com limites|QR codes básicos|Análises básicas",pl:"Análises avançadas|QR codes com a sua marca|Roteamento inteligente|Comparação de campanhas|Links agendados",bl:"Espaços de trabalho compartilhados|Análises avançadas de campanhas|Acesso à API|Domínios personalizados",
+notep:"Os preços ainda não foram definidos e os pagamentos não estão ativos. Nenhum provedor de pagamento está conectado.",
+h2q:"Perguntas",q1:"O B3links conta pessoas únicas?",a1:"Não. Visitantes únicos são uma estimativa baseada em sinais que respeitam a privacidade, então a contagem nunca afirma ser uma pessoa.",q2:"Os destinos inteligentes sempre roteiam corretamente?",a2:"Nem sempre. O roteamento usa as informações da requisição, e VPNs ou ajustes de privacidade podem alterá-las.",q3:"Um destino pode sair do ar?",a3:"Sim. A verificação de saúde relata o que viu por último e avisa você, mas não garante disponibilidade.",q4:"O que funciona hoje?",a4:"Esta é a interface de design e encurtamento. A criação de links precisa do backend da Fase 2.",
+h2z:"Um link. Mais possibilidades.",leadz:"Crie seu primeiro link curto em segundos.",foot:"© 2026 B3links. O jeito mais inteligente de compartilhar.",foot2:"Privacidade · Termos · Contato"},
+es:{nf:"Funciones",ns:"Seguridad",np:"Precios",nq:"Preguntas",start:"Empieza gratis",explore:"Ver funciones",h1a:"Tus enlaces.",h1b:"Tu mundo.",
+sub:"Crea, gestiona y entiende cada enlace que compartes. Todo en una plataforma maravillosamente simple.",ph:"Pega un enlace largo",shorten:"Acortar",idle:"Pega un enlace para empezar.",copy:"Copiar",copied:"Copiado",
+working:"Acortando…",ready:"Tu enlace está listo.",created:"Creado el ",e_empty:"Escribe un enlace para acortar.",e_valid:"Eso no parece un enlace válido.",e_scheme:"Solo se permiten enlaces http y https.",e_cred:"No se permiten enlaces con credenciales incrustadas.",e_domain:"Escribe un dominio completo, como ejemplo.com.",e_long:"El enlace es demasiado largo (máximo 2.048 caracteres).",e_api:"El servicio de enlaces aún no está conectado. Llega en la Fase 2, así que no se creó ningún enlace.",e_copy:"No se pudo copiar. Selecciona el enlace y cópialo manualmente.",
+h2f:"Un solo lugar para todos tus enlaces.",leadf:"B3links se basa en tres ideas: crear rápido, organizar con claridad, aprender de los resultados.",
+c1t:"Acortador inteligente",c1p:"Enlaces cortos con alias aleatorios o personalizados, fechas de caducidad e interruptores.",c2t:"Gestión de enlaces",c2p:"Etiquetas, carpetas, notas, campañas y búsqueda mantienen cada enlace a mano.",c3t:"Analíticas",c3p:"Clics por día, orígenes, dispositivos, navegadores y países cuando son fiables. Se cuentan clics, no personas.",c4t:"Códigos QR",c4p:"Cada enlace tiene su QR. Cambia colores y estilo, añade un logo, descarga PNG o SVG.",c5t:"Destinos inteligentes",c5p:"Envía a visitantes de móvil y escritorio a sitios distintos. El enrutamiento depende de datos de la solicitud que las herramientas de privacidad pueden limitar.",c6t:"Salud de enlaces",c6p:"Comprobaciones periódicas muestran si un destino responde, con alertas cuando deja de hacerlo.",
+ph1:"Interfaz de la Fase 1",ph23:"Fases 2–3",ph3:"Fase 3",ph4:"Fase 4",notef:"Las etiquetas indican la fase de cada función. Solo lo marcado como terminado funciona hoy.",
+h2s:"Privado por diseño.",leads:"Los enlaces que creas son tuyos. Se rechazan los esquemas inseguros, las redirecciones tienen límite de uso y las analíticas evitan guardar identificadores en bruto.",s1t:"Solo URLs seguras",s1p:"Solo se aceptan destinos http y https.",s2t:"Tus datos siguen siendo tuyos",s2p:"Cada solicitud se comprueba contra la cuenta propietaria del enlace.",s3t:"Protección contra abuso",s3p:"Límites y comprobaciones dificultan el uso para phishing.",
+h2p:"Precios simples.",leadp:"Empieza gratis. Mejora cuando tus enlaces necesiten más.",fd:"Para uso personal.",pd:"Para creadores y marketing.",bd:"Para equipos.",
+fl:"Acortador básico|Alias personalizados, con límites|QR básicos|Analíticas básicas",pl:"Analíticas avanzadas|QR con tu marca|Enrutamiento inteligente|Comparación de campañas|Enlaces programados",bl:"Espacios de trabajo compartidos|Analíticas avanzadas de campañas|Acceso a la API|Dominios personalizados",
+notep:"Los precios no están definidos y los pagos no están activos. No hay ningún proveedor de pago conectado.",
+h2q:"Preguntas",q1:"¿B3links cuenta personas únicas?",a1:"No. Los visitantes únicos son una estimación basada en señales respetuosas con la privacidad, y nunca se presentan como una persona.",q2:"¿Los destinos inteligentes siempre enrutan bien?",a2:"No siempre. El enrutamiento usa la información de la solicitud, y las VPN o la configuración de privacidad pueden cambiarla.",q3:"¿Un destino puede caerse?",a3:"Sí. La comprobación de salud informa de lo último que vio y te avisa, pero no garantiza disponibilidad.",q4:"¿Qué funciona hoy?",a4:"Esta es la interfaz de diseño y acortado. Crear enlaces requiere el backend de la Fase 2.",
+h2z:"Un enlace. Más posibilidades.",leadz:"Crea tu primer enlace corto en segundos.",foot:"© 2026 B3links. La forma más inteligente de compartir.",foot2:"Privacidad · Términos · Contacto"}
+};
+var ready=false,NAMES={en:"English",es:"Español",pt:"Português",fr:"Français",ht:"Kreyòl ayisyen",de:"Deutsch",it:"Italiano",ja:"日本語",zh:"简体中文",ar:"العربية"},LOC={en:"en",es:"es",pt:"pt-BR",fr:"fr",ht:"ht",de:"de",it:"it",ja:"ja",zh:"zh-CN",ar:"ar"},lang="en",lastMsg=["idle",""];
+var K={side:['ov','tl','ml','qrc','an','cm','st'],s:['s_av','s_soon','s_pro'],u:['open','back','tlsub','soonP','sh_p','q_in','q_c','q_st','q_sq','q_rd','q_svg','q_png','q_empty','q_note','p_u','p_t','p_d'],x:['nf','ns','np','nq','start','copy','copied','e_copy']};
+function ex(o){var r={};['side','s','u','x'].forEach(function(f){if(o[f])o[f].split('|').forEach(function(v,i){r[K[f][i]]=v})});o.n.split('|').forEach(function(v,i){r['n'+(i+1)]=v});o.d.split('|').forEach(function(v,i){r['d'+(i+1)]=v});return r}
+var NEW={
+en:{side:"Overview|Tools|My Links|QR Codes|Analytics|Campaigns|Settings",n:"Shorten|QR Code|Analytics|Edit Link|Custom Link|Link Vault|Smart Links|Schedule|Link Check|Campaigns|Compare|Link Preview",d:"Create short links|Create QR codes|View link statistics|Change a link's destination|Create personalized URLs|Save and organize links|Redirect users intelligently|Set when a link becomes active or expires|Check if links are working|Organize marketing campaigns|Compare campaign performance|Preview how a link appears when shared",s:"Available|Coming Soon|Pro",u:"Open|Back to Tools|Pick a tool to get started.|This tool is not built yet. It arrives in a later phase, so nothing here works today.|The form on the home page checks your link. Creating links arrives with the backend in Phase 2.|Link or text|Colors|Style|Square|Rounded|Copy SVG|Copy PNG|Enter a link to see its QR code.|Copying works here. File downloads arrive with the full app.|Link|Title|Description"},
+pt:{side:"Visão geral|Ferramentas|Meus links|Códigos QR|Análises|Campanhas|Configurações",n:"Encurtar|Código QR|Análises|Editar link|Link personalizado|Cofre de links|Links inteligentes|Agendar|Verificar link|Campanhas|Comparar|Prévia do link",d:"Crie links curtos|Crie códigos QR|Veja as estatísticas dos links|Mude o destino de um link|Crie URLs personalizadas|Salve e organize links|Redirecione visitantes de forma inteligente|Defina quando um link ativa ou expira|Veja se os links estão funcionando|Organize campanhas de marketing|Compare o desempenho das campanhas|Veja como o link aparece ao ser compartilhado",s:"Disponível|Em breve|Pro",u:"Abrir|Voltar às Ferramentas|Escolha uma ferramenta para começar.|Esta ferramenta ainda não foi criada. Ela chega em uma fase futura, então nada aqui funciona hoje.|O formulário da página inicial verifica seu link. A criação de links chega com o backend na Fase 2.|Link ou texto|Cores|Estilo|Quadrado|Arredondado|Copiar SVG|Copiar PNG|Digite um link para ver o QR code.|Copiar funciona aqui. Downloads de arquivos chegam com o app completo.|Link|Título|Descrição"},
+es:{side:"Resumen|Herramientas|Mis enlaces|Códigos QR|Analíticas|Campañas|Ajustes",n:"Acortar|Código QR|Analíticas|Editar enlace|Enlace personalizado|Bóveda de enlaces|Enlaces inteligentes|Programar|Revisar enlace|Campañas|Comparar|Vista previa",d:"Crea enlaces cortos|Crea códigos QR|Consulta las estadísticas|Cambia el destino de un enlace|Crea URLs personalizadas|Guarda y organiza enlaces|Redirige a los visitantes con inteligencia|Define cuándo se activa o caduca un enlace|Comprueba si los enlaces funcionan|Organiza campañas de marketing|Compara el rendimiento de campañas|Mira cómo se ve un enlace al compartirlo",s:"Disponible|Próximamente|Pro",u:"Abrir|Volver a Herramientas|Elige una herramienta para empezar.|Esta herramienta aún no está creada. Llegará en una fase posterior, así que nada aquí funciona hoy.|El formulario de la página de inicio revisa tu enlace. Crear enlaces llegará con el backend en la Fase 2.|Enlace o texto|Colores|Estilo|Cuadrado|Redondeado|Copiar SVG|Copiar PNG|Escribe un enlace para ver su QR.|Copiar funciona aquí. Las descargas llegarán con la app completa.|Enlace|Título|Descripción"},
+fr:{side:"Aperçu|Outils|Mes liens|Codes QR|Statistiques|Campagnes|Réglages",n:"Raccourcir|Code QR|Statistiques|Modifier le lien|Lien perso|Coffre à liens|Liens intelligents|Planifier|Test de lien|Campagnes|Comparer|Aperçu du lien",d:"Créez des liens courts|Créez des codes QR|Consultez les statistiques des liens|Changez la destination d'un lien|Créez des URL personnalisées|Enregistrez et classez vos liens|Redirigez les visiteurs intelligemment|Définissez quand un lien s'active ou expire|Vérifiez que vos liens fonctionnent|Organisez vos campagnes marketing|Comparez les performances des campagnes|Voyez l'aperçu d'un lien partagé",s:"Disponible|Bientôt|Pro",u:"Ouvrir|Retour aux outils|Choisissez un outil pour commencer.|Cet outil n'est pas encore créé. Il arrivera dans une phase ultérieure, donc rien ne fonctionne ici aujourd'hui.|Le formulaire de la page d'accueil vérifie votre lien. La création de liens arrive avec le backend en phase 2.|Lien ou texte|Couleurs|Style|Carré|Arrondi|Copier le SVG|Copier le PNG|Saisissez un lien pour voir son QR code.|La copie fonctionne ici. Les téléchargements arriveront avec l'application complète.|Lien|Titre|Description",x:"Fonctionnalités|Sécurité|Tarifs|FAQ|Commencer gratuitement|Copier|Copié|Échec de la copie"},
+ht:{side:"Apèsi|Zouti|Lyen mwen yo|Kòd QR|Estatistik|Kanpay|Paramèt",n:"Rakousi|Kòd QR|Estatistik|Modifye lyen|Lyen pèsonalize|Kòfrefò lyen|Lyen entelijan|Pwograme|Verifye lyen|Kanpay|Konpare|Apèsi lyen",d:"Kreye lyen kout|Kreye kòd QR|Gade estatistik lyen yo|Chanje destinasyon yon lyen|Kreye URL pèsonalize|Sere epi òganize lyen yo|Voye vizitè yo kote ki dwa|Chwazi kilè yon lyen aktive oswa ekspire|Verifye si lyen yo mache|Òganize kanpay maketing|Konpare rezilta kanpay yo|Gade kijan yon lyen parèt lè w pataje l",s:"Disponib|Ap vini|Pro",u:"Louvri|Tounen nan Zouti|Chwazi yon zouti pou kòmanse.|Zouti sa a poko fèt. L ap vini nan yon faz pita, kidonk anyen isit la poko mache.|Fòm paj akèy la verifye lyen ou. Kreye lyen ap vini ak backend nan Faz 2.|Lyen oswa tèks|Koulè|Estil|Kare|Won|Kopye SVG|Kopye PNG|Antre yon lyen pou wè kòd QR li.|Kopye mache isit la. Telechajman fichye ap vini ak aplikasyon konplè a.|Lyen|Tit|Deskripsyon",x:"Fonksyon|Sekirite|Pri|Kesyon|Kòmanse gratis|Kopye|Kopye li|Kopye a echwe"},
+de:{side:"Übersicht|Tools|Meine Links|QR-Codes|Statistiken|Kampagnen|Einstellungen",n:"Kürzen|QR-Code|Statistiken|Link bearbeiten|Wunsch-Link|Link-Tresor|Smart Links|Planen|Link-Check|Kampagnen|Vergleichen|Link-Vorschau",d:"Kurze Links erstellen|QR-Codes erstellen|Linkstatistiken ansehen|Ziel eines Links ändern|Persönliche URLs erstellen|Links speichern und ordnen|Besucher intelligent weiterleiten|Festlegen, wann ein Link aktiv wird oder abläuft|Prüfen, ob Links funktionieren|Marketingkampagnen organisieren|Kampagnenergebnisse vergleichen|Vorschau, wie ein Link beim Teilen aussieht",s:"Verfügbar|Demnächst|Pro",u:"Öffnen|Zurück zu Tools|Wähle ein Tool, um zu starten.|Dieses Tool ist noch nicht gebaut. Es kommt in einer späteren Phase, daher funktioniert hier heute nichts.|Das Formular auf der Startseite prüft deinen Link. Das Erstellen von Links kommt mit dem Backend in Phase 2.|Link oder Text|Farben|Stil|Eckig|Abgerundet|SVG kopieren|PNG kopieren|Gib einen Link ein, um den QR-Code zu sehen.|Kopieren funktioniert hier. Datei-Downloads kommen mit der vollständigen App.|Link|Titel|Beschreibung",x:"Funktionen|Sicherheit|Preise|FAQ|Kostenlos starten|Kopieren|Kopiert|Kopieren fehlgeschlagen"},
+it:{side:"Panoramica|Strumenti|I miei link|Codici QR|Statistiche|Campagne|Impostazioni",n:"Accorcia|Codice QR|Statistiche|Modifica link|Link personalizzato|Archivio link|Link intelligenti|Pianifica|Controllo link|Campagne|Confronta|Anteprima link",d:"Crea link brevi|Crea codici QR|Vedi le statistiche dei link|Cambia la destinazione di un link|Crea URL personalizzati|Salva e organizza i link|Reindirizza i visitatori in modo intelligente|Imposta quando un link si attiva o scade|Controlla se i link funzionano|Organizza le campagne di marketing|Confronta le prestazioni delle campagne|Vedi come appare un link quando viene condiviso",s:"Disponibile|In arrivo|Pro",u:"Apri|Torna agli strumenti|Scegli uno strumento per iniziare.|Questo strumento non è ancora stato creato. Arriverà in una fase successiva, quindi oggi qui nulla funziona.|Il modulo della home controlla il tuo link. La creazione dei link arriva con il backend nella Fase 2.|Link o testo|Colori|Stile|Quadrato|Arrotondato|Copia SVG|Copia PNG|Inserisci un link per vedere il suo QR code.|La copia funziona qui. I download dei file arriveranno con l'app completa.|Link|Titolo|Descrizione",x:"Funzionalità|Sicurezza|Prezzi|FAQ|Inizia gratis|Copia|Copiato|Copia non riuscita"},
+ja:{side:"概要|ツール|マイリンク|QRコード|分析|キャンペーン|設定",n:"短縮|QRコード|分析|リンク編集|カスタムリンク|リンク保管庫|スマートリンク|スケジュール|リンク確認|キャンペーン|比較|リンクプレビュー",d:"短いリンクを作成|QRコードを作成|リンクの統計を見る|リンクの転送先を変更|オリジナルURLを作成|リンクを保存して整理|訪問者を賢く振り分け|リンクの開始日と期限を設定|リンクが動作しているか確認|マーケティングキャンペーンを整理|キャンペーンの成果を比較|共有時のリンク表示をプレビュー",s:"利用可能|近日公開|Pro",u:"開く|ツールに戻る|使いたいツールを選んでください。|このツールはまだ作られていません。今後のフェーズで提供されるため、現時点では何も動作しません。|ホームのフォームはリンクを確認します。リンクの作成はフェーズ2のバックエンドで提供されます。|リンクまたはテキスト|色|スタイル|四角|丸|SVGをコピー|PNGをコピー|リンクを入力するとQRコードが表示されます。|コピーはここで使えます。ファイルのダウンロードは正式版で提供されます。|リンク|タイトル|説明",x:"機能|セキュリティ|料金|よくある質問|無料で始める|コピー|コピーしました|コピーできませんでした"},
+zh:{side:"概览|工具|我的链接|二维码|数据分析|活动|设置",n:"缩短|二维码|数据分析|编辑链接|自定义链接|链接库|智能链接|定时|链接检测|活动|对比|链接预览",d:"创建短链接|创建二维码|查看链接统计|更改链接的目标地址|创建个性化网址|保存并整理链接|智能引导访问者|设置链接何时生效或过期|检查链接是否正常|管理营销活动|对比活动表现|预览链接分享时的样子",s:"可用|即将推出|Pro",u:"打开|返回工具|选择一个工具开始使用。|此工具尚未完成，将在后续阶段推出，目前这里的功能还不能使用。|首页的表单会检查你的链接。创建链接需要第 2 阶段的后端。|链接或文本|颜色|样式|方形|圆点|复制 SVG|复制 PNG|输入链接即可查看二维码。|此处可以复制。文件下载将随完整应用提供。|链接|标题|描述",x:"功能|安全|价格|常见问题|免费开始|复制|已复制|复制失败"},
+ar:{side:"نظرة عامة|الأدوات|روابطي|رموز QR|التحليلات|الحملات|الإعدادات",n:"اختصار|رمز QR|التحليلات|تعديل الرابط|رابط مخصص|خزنة الروابط|روابط ذكية|جدولة|فحص الرابط|الحملات|مقارنة|معاينة الرابط",d:"أنشئ روابط قصيرة|أنشئ رموز QR|اعرض إحصاءات الروابط|غيّر وجهة الرابط|أنشئ روابط مخصصة|احفظ روابطك ونظّمها|وجّه الزوار بذكاء|حدد متى يبدأ الرابط أو ينتهي|تحقق من عمل الروابط|نظّم حملاتك التسويقية|قارن أداء الحملات|شاهد شكل الرابط عند مشاركته",s:"متاح|قريبًا|Pro",u:"فتح|العودة إلى الأدوات|اختر أداة للبدء.|لم تُبنَ هذه الأداة بعد. ستصل في مرحلة لاحقة، لذا لا شيء هنا يعمل اليوم.|يفحص النموذج في الصفحة الرئيسية رابطك. إنشاء الروابط يصل مع الخلفية في المرحلة 2.|رابط أو نص|الألوان|النمط|مربع|مستدير|نسخ SVG|نسخ PNG|أدخل رابطًا لعرض رمز QR الخاص به.|النسخ يعمل هنا. تنزيل الملفات سيتوفر مع التطبيق الكامل.|الرابط|العنوان|الوصف",x:"الميزات|الأمان|الأسعار|الأسئلة الشائعة|ابدأ مجانًا|نسخ|تم النسخ|تعذّر النسخ"}
+};
+Object.keys(NEW).forEach(function(l){T[l]=Object.assign(T[l]||{},ex(NEW[l]))});
+var $=function(i){return document.getElementById(i)};
+function t(k){return (T[lang]&&T[lang][k])||T.en[k]}
+function say(k,c){lastMsg=[k,c||""];$('msg').textContent=t(k);$('msg').className='msg'+(c?' '+c:'')}
+function setCopy(){$('copy').textContent=t('copy')}
+function apply(l){
+  lang=l;document.documentElement.lang=LOC[l];
+  document.querySelectorAll('[data-i]').forEach(function(e){e.textContent=t(e.dataset.i)});
+  document.querySelectorAll('[data-ph]').forEach(function(e){e.placeholder=t(e.dataset.ph)});
+  document.querySelectorAll('[data-l]').forEach(function(e){e.innerHTML='';t(e.dataset.l).split('|').forEach(function(s){var li=document.createElement('li');li.textContent=s;e.appendChild(li)})});
+  $('lc').textContent=l.toUpperCase();setCopy();say(lastMsg[0],lastMsg[1]);document.documentElement.dir=l==='ar'?'rtl':'ltr';if(ready)route();
+  document.querySelectorAll('#lm button').forEach(function(b){b.setAttribute('aria-checked',b.dataset.lang===l)});
+  try{localStorage.setItem('b3lang',l)}catch(e){}
+}
+var m=$('lm');
+Object.keys(NAMES).forEach(function(k){var b=document.createElement('button');b.type='button';b.setAttribute('role','menuitemradio');b.dataset.lang=k;b.textContent=NAMES[k];b.onclick=function(){apply(k);toggle(false)};m.appendChild(b)});
+function toggle(o){m.classList.toggle('on',o);$('lb').setAttribute('aria-expanded',o)}
+$('lb').onclick=function(e){e.stopPropagation();toggle(!m.classList.contains('on'))};
+document.addEventListener('click',function(){toggle(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')toggle(false)});
+var saved=null;try{saved=localStorage.getItem('b3lang')}catch(e){}
+var nav=(navigator.language||'en').slice(0,2);
+apply(T[saved]?saved:(T[nav]?nav:'en'));
+if(!lastMsg[1])say('idle');
+
+function validate(v){
+  v=v.trim();if(!v)return{e:'e_empty'};
+  if(!/^[a-z][a-z0-9+.-]*:/i.test(v))v='https://'+v;
+  var u;try{u=new URL(v)}catch(x){return{e:'e_valid'}}
+  if(u.protocol!=='http:'&&u.protocol!=='https:')return{e:'e_scheme'};
+  if(u.username||u.password)return{e:'e_cred'};
+  if(!/\.[a-z]{2,}$/i.test(u.hostname)&&!/^\d+\.\d+\.\d+\.\d+$/.test(u.hostname))return{e:'e_domain'};
+  if(v.length>2048)return{e:'e_long'};
+  return{u:u.href};
+}
+$('shorten').addEventListener('submit',function(ev){
+  ev.preventDefault();$('res').className='res';
+  var r=validate($('url').value);if(r.e){say(r.e,'err');return}
+  $('go').disabled=true;say('working');
+  fetch('/api/links',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:r.u})})
+    .then(function(x){if(!x.ok)throw 0;return x.json()})
+    .then(function(d){$('short').textContent=d.shortUrl;$('meta').textContent=t('created')+new Date(d.createdAt).toLocaleString(LOC[lang]);$('res').className='res on';say('ready','ok')})
+    .catch(function(){say('e_api','err')})
+    .finally(function(){$('go').disabled=false});
+});
+$('copy').addEventListener('click',function(){
+  var b=this;
+  navigator.clipboard.writeText($('short').textContent).then(function(){
+    b.innerHTML='<svg class="chk" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>'+t('copied');
+    setTimeout(setCopy,1600);
+  }).catch(function(){say('e_copy','err')});
+});
+var S={qi:'',qf:'#0B0C0F',qb:'#FFFFFF',qs:'sq',pu:'',pt:'',pd:'',svg:''},lastH=null;
+var TOOLS=[['shorten','shorten',['soon']],['qr','qr',['av']],['analytics','analytics',['soon']],['edit','edit',['soon']],['custom','custom',['soon']],['vault','vault',['soon']],['smart','smart',['pro','soon']],['schedule','schedule',['pro','soon']],['check','check',['soon']],['campaigns','campaigns',['soon']],['compare','compare',['pro','soon']],['preview','preview',['av']]];
+var NAV=[['overview','ov','overview'],['tools','tl','tools'],['mylinks','ml','shorten'],['qrcodes','qrc','qr'],['analytics','an','analytics'],['campaigns','cm','campaigns'],['settings','st','settings']];
+var ICON={shorten:"M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7",qr:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v7M14 20h3",analytics:"M4 20V10M10 20V4M16 20v-7M22 20H2",edit:"M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z",custom:"M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z",vault:"M4 8h16v12H4zM8 8V5h8v3M12 13v3",smart:"M3 12h6l6-6h6M9 12l6 6h6",schedule:"M3 5h18v16H3zM3 10h18M8 3v4M16 3v4",check:"M21 12a9 9 0 1 1-5.2-8.2M21 4L12 13l-3-3",campaigns:"M3 10v4l14 6V4zM17 9a3 3 0 0 1 0 6",compare:"M8 3H4v18h4M16 3h4v18h-4M12 3v18",preview:"M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z",overview:"M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z",tools:"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",settings:"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12h2M3 12h2M12 3v2M12 19v2",chev:"M15 18l-6-6 6-6",arrow:"M5 12h14M13 6l6 6-6 6",search:"M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-4.3-4.3"};
+function ic(n){return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+ICON[n]+'"/></svg>'}
+function chip(s){return '<span class="tag '+(s==='av'?'live':s==='pro'?'pro':'')+'">'+t(s==='av'?'s_av':s==='pro'?'s_pro':'s_soon')+'</span>'}
+function head(i,title,desc,chips,back){return (back?'<a class="back" href="#tools">'+ic('chev')+t('back')+'</a>':'')+'<div class="th"><span class="ico">'+ic(i)+'</span><div><h2>'+title+'</h2><p class="lead">'+desc+'</p><div class="chips">'+chips+'</div></div></div>'}
+var CATS=[['*','ca'],['l','cl'],['q','qrc'],['a','an'],['m','cmk']],CAT={shorten:'l',qr:'q',analytics:'a',edit:'l',custom:'l',vault:'l',smart:'l',schedule:'l',check:'l',campaigns:'m',compare:'am',preview:'l'};
+S.q='';S.cat='*';
+(function(){var K2=['tlsub','ts','ca','cl','cmk','nr'],N2={
+en:"Everything you need to create, manage, and grow your links.|Search tools...|All Tools|Links|Marketing|No tools match your search.",
+es:"Todo lo que necesitas para crear, gestionar y hacer crecer tus enlaces.|Buscar herramientas...|Todas las herramientas|Enlaces|Marketing|Ninguna herramienta coincide con tu búsqueda.",
+pt:"Tudo o que você precisa para criar, gerenciar e fazer seus links crescerem.|Buscar ferramentas...|Todas as ferramentas|Links|Marketing|Nenhuma ferramenta corresponde à sua busca.",
+fr:"Tout ce qu'il faut pour créer, gérer et développer vos liens.|Rechercher des outils...|Tous les outils|Liens|Marketing|Aucun outil ne correspond à votre recherche.",
+ht:"Tout sa w bezwen pou kreye, jere epi fè lyen ou yo grandi.|Chèche zouti...|Tout zouti yo|Lyen|Maketing|Pa gen zouti ki koresponn ak rechèch ou.",
+de:"Alles, was du brauchst, um deine Links zu erstellen, zu verwalten und auszubauen.|Tools suchen...|Alle Tools|Links|Marketing|Kein Tool entspricht deiner Suche.",
+it:"Tutto ciò che ti serve per creare, gestire e far crescere i tuoi link.|Cerca strumenti...|Tutti gli strumenti|Link|Marketing|Nessuno strumento corrisponde alla ricerca.",
+ja:"リンクの作成、管理、成長に必要なものがすべてそろっています。|ツールを検索...|すべてのツール|リンク|マーケティング|検索に一致するツールはありません。",
+zh:"创建、管理并拓展链接所需的一切。|搜索工具...|全部工具|链接|营销|没有符合搜索条件的工具。",
+ar:"كل ما تحتاجه لإنشاء روابطك وإدارتها وتنميتها.|ابحث عن الأدوات...|كل الأدوات|الروابط|التسويق|لا توجد أدوات تطابق بحثك."};
+Object.keys(N2).forEach(function(l){N2[l].split('|').forEach(function(v,i){T[l][K2[i]]=v})});
+"Create short links|Generate QR codes|Track clicks and link performance|Change your link destination|Create personalized URLs|Save and organize your links|Redirect visitors intelligently|Schedule links and expiration dates|Check if your links are working|Organize your marketing campaigns|Compare campaign performance|Preview how your links appear when shared".split('|').forEach(function(v,i){T.en['d'+(i+1)]=v})})();
+function hubView(v){
+ v.innerHTML='<h2>'+t('tl')+'</h2><p class="lead">'+t('tlsub')+'</p><div class="hubbar"><label class="srch">'+ic('search')+'<input id="hq" type="search" autocomplete="off" placeholder="'+t('ts')+'" aria-label="'+t('ts')+'"></label><div class="cats" role="group">'+CATS.map(function(c){return '<button type="button" class="cat" data-c="'+c[0]+'" aria-pressed="'+(S.cat===c[0])+'">'+t(c[1])+'</button>'}).join('')+'</div></div><div class="tgrid" id="tg"></div>';
+ var q=$('hq');q.value=S.q;q.addEventListener('input',function(){S.q=q.value;fill()});
+ v.querySelectorAll('.cat').forEach(function(b){b.onclick=function(){S.cat=b.dataset.c;v.querySelectorAll('.cat').forEach(function(x){x.setAttribute('aria-pressed',x===b)});fill()}});
+ fill()}
+function fill(){var q=S.q.trim().toLocaleLowerCase(),h='';
+ TOOLS.forEach(function(o,k){var nm=t('n'+(k+1)),ds=t('d'+(k+1));
+  if(S.cat!=='*'&&CAT[o[0]].indexOf(S.cat)<0)return;
+  if(q&&(nm+' '+ds).toLocaleLowerCase().indexOf(q)<0)return;
+  h+='<a class="card tc" href="#tool-'+o[0]+'"><span class="ico">'+ic(o[1])+'</span><h3>'+nm+'</h3><p>'+ds+'</p><span class="chips">'+o[2].map(chip).join('')+'</span><span class="go">'+ic('arrow')+'</span></a>'});
+ $('tg').innerHTML=h||'<p class="none">'+t('nr')+'</p>'}
+function soonView(v,pg){var m={overview:['ov','overview'],mylinks:['ml','shorten'],settings:['st','settings']}[pg]||['tl','tools'];v.innerHTML=head(m[1],t(m[0]),t('soonP'),chip('soon'),0)}
+function toolView(v,k){var o=TOOLS[k],id=o[0],b;
+ if(id==='qr')b='<div class="qrw"><div class="card panel"><label class="fl">'+t('q_in')+'<input id="qi" type="text" maxlength="700" autocomplete="off"></label><div class="fl">'+t('q_c')+'<span class="cols"><input type="color" id="qf" aria-label="'+t('q_c')+'"><input type="color" id="qb" aria-label="'+t('q_c')+'"></span></div><label class="fl">'+t('q_st')+'<select id="qs"><option value="sq">'+t('q_sq')+'</option><option value="rd">'+t('q_rd')+'</option></select></label><div class="acts"><button class="btn sm" id="qsvg">'+t('q_svg')+'</button><button class="btn sm" id="qpng">'+t('q_png')+'</button></div><p class="note">'+t('q_note')+'</p></div><div class="qrp" id="qp"></div></div>';
+ else if(id==='preview')b='<div class="qrw"><div class="card panel"><label class="fl">'+t('p_u')+'<input id="pu" type="text" inputmode="url" autocomplete="off"></label><label class="fl">'+t('p_t')+'<input id="pt" type="text" maxlength="90"></label><label class="fl">'+t('p_d')+'<textarea id="pd" rows="3" maxlength="200"></textarea></label></div><div class="card pvc"><small id="pvd"></small><b id="pvt"></b><span id="pvx"></span></div></div>';
+ else if(id==='shorten')b='<div class="card panel"><p>'+t('sh_p')+'</p><a class="btn p" href="#shorten">'+t('open')+'</a></div>';
+ else b='<div class="card panel"><h3>'+t('s_soon')+'</h3><p>'+t('soonP')+'</p></div>';
+ v.innerHTML=head(o[1],t('n'+(k+1)),t('d'+(k+1)),o[2].map(chip).join(''),1)+b;
+ if(id==='qr')wireQR();if(id==='preview')wirePV()}
+function qrSvg(x,fg,bg,st){var q=qrcode(0,'M');q.addData(x);q.make();var n=q.getModuleCount(),m=4,s=n+2*m,p='',r,c;
+ for(r=0;r<n;r++)for(c=0;c<n;c++)if(q.isDark(r,c))p+=st==='rd'&&!(r<7&&(c<7||c>=n-7)||r>=n-7&&c<7)?'<circle cx="'+(c+m+.5)+'" cy="'+(r+m+.5)+'" r=".48"/>':'<rect x="'+(c+m)+'" y="'+(r+m)+'" width="1.02" height="1.02"/>';
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 '+s+' '+s+'"><rect width="'+s+'" height="'+s+'" fill="'+bg+'"/><g fill="'+fg+'">'+p+'</g></svg>'}
+function svgPng(s,cb,bad){var im=new Image();im.onload=function(){var c=document.createElement('canvas');c.width=c.height=512;c.getContext('2d').drawImage(im,0,0,512,512);c.toBlob(function(b){b?cb(b):bad()})};im.onerror=bad;im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)}
+function cp(b,label,run){function ok(){b.innerHTML='<svg class="chk" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>'+t('copied');setTimeout(function(){b.textContent=label},1600)}function bad(){b.textContent=t('e_copy');setTimeout(function(){b.textContent=label},2400)}try{run(ok,bad)}catch(e){bad()}}
+function qrUp(){var p=$('qp'),x=S.qi.trim(),had=p.querySelector('svg');S.svg='';if(x){try{S.svg=qrSvg(x,S.qf,S.qb,S.qs)}catch(e){}}
+ $('qsvg').disabled=$('qpng').disabled=!S.svg;
+ if(S.svg){p.innerHTML=S.svg;if(had)p.firstChild.style.animation='none'}else p.textContent=t('q_empty')}
+function wireQR(){['qi','qf','qb','qs'].forEach(function(id){var e=$(id);e.value=S[id];e.addEventListener('input',function(){S[id]=e.value;qrUp()})});
+ $('qsvg').onclick=function(){cp(this,t('q_svg'),function(ok,bad){navigator.clipboard.writeText(S.svg).then(ok,bad)})};
+ $('qpng').onclick=function(){cp(this,t('q_png'),function(ok,bad){svgPng(S.svg,function(bl){navigator.clipboard.write([new ClipboardItem({'image/png':bl})]).then(ok,bad)},bad)})};qrUp()}
+function pvUp(){var d='',u=S.pu.trim();if(u){try{d=new URL(/^https?:\/\//i.test(u)?u:'https://'+u).hostname}catch(e){}}
+ if(!/^[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(d))d='';
+ $('pvd').textContent=d||t('p_u');$('pvt').textContent=S.pt||t('p_t');$('pvx').textContent=S.pd||t('p_d')}
+function wirePV(){['pu','pt','pd'].forEach(function(id){var e=$(id);e.value=S[id];e.addEventListener('input',function(){S[id]=e.value;pvUp()})});pvUp()}
+function route(){
+ var h=location.hash.slice(1),AL={qrcodes:'tool-qr',analytics:'tool-analytics',campaigns:'tool-campaigns'},pg=AL[h]||h,app=/^(overview|tools|mylinks|settings|tool-.*)$/.test(pg),ch=h!==lastH;lastH=h;
+ $('app').hidden=!app;$('top').hidden=app;$('ft').hidden=app;
+ if(!app){var el=h&&$(h);if(ch){if(el)el.scrollIntoView();else window.scrollTo(0,0)}return}
+ var cur=pg.indexOf('tool-')===0?(pg==='tool-qr'?'qrcodes':pg==='tool-analytics'?'analytics':pg==='tool-campaigns'?'campaigns':'tools'):pg;
+ $('side').innerHTML=NAV.map(function(n){return '<a href="#'+n[0]+'"'+(n[0]==='tools'?' class="key"':'')+(n[0]===cur?' aria-current="page"':'')+'>'+ic(n[2])+'<span>'+t(n[1])+'</span></a>'}).join('');
+ var v=$('view');
+ if(pg==='tools')hubView(v);else if(pg.indexOf('tool-')===0){var k=-1;TOOLS.forEach(function(o,i){if('tool-'+o[0]===pg)k=i});if(k<0)hubView(v);else toolView(v,k)}else soonView(v,pg);
+ if(ch)window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+ready=true;route();
+</script>
+</body>
+</html>
