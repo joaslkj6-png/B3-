@@ -92,7 +92,7 @@ async function createLink(request, env) {
       }, 201);
     } catch (error) {
       if (attempt === 4) {
-        console.error("Unable to create short link", error);
+        console.error(JSON.stringify({ message: "Unable to create short link", error: error instanceof Error ? error.message : String(error) }));
         return json({ error: "The link could not be created. Please try again." }, 500);
       }
     }
@@ -165,7 +165,7 @@ export default {
       if (env.ASSETS) return securityHeaders(await env.ASSETS.fetch(request));
       return new Response("B3links is running. Configure the static assets binding.", { status: 404 });
     } catch (error) {
-      console.error("Request failed", error);
+      console.error(JSON.stringify({ message: "Request failed", error: error instanceof Error ? error.message : String(error), path: url.pathname }));
       if (url.pathname.startsWith("/api/")) return json({ error: "Unexpected server error." }, 500);
       return new Response("Something went wrong.", { status: 500 });
     }
