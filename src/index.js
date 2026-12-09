@@ -40,8 +40,8 @@ function validateDestination(value) {
   return { url: url.href };
 }
 
-async function hashIp(ip) {
-  const bytes = new TextEncoder().encode(ip || "unknown");
+async function hashIp(ip, day) {
+  const bytes = new TextEncoder().encode((ip || "unknown") + ":" + day);
   const digest = await crypto.subtle.digest("SHA-256", bytes);
   return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
@@ -63,8 +63,8 @@ async function createLink(request, env) {
   const checked = validateDestination(body?.url);
   if (checked.error) return json({ error: checked.error }, 400);
 
-  const ipHash = await hashIp(request.headers.get("CF-Connecting-IP"));
   const day = new Date().toISOString().slice(0, 10);
+  const ipHash = await hashIp(request.headers.get("CF-Connecting-IP"), day);
   const quota = await env.DB.prepare(
     "INSERT INTO rate_limits (ip_hash, day, request_count) VALUES (?, ?, 1) " +
     "ON CONFLICT(ip_hash, day) DO UPDATE SET request_count = request_count + 1 " +
