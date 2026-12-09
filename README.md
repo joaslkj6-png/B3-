@@ -54,7 +54,6 @@ The Worker serves `index.html` through the Workers Assets binding. The D1 databa
 Install Wrangler and start the local Worker:
 ```bash
 npm install --save-dev wrangler
-npx wrangler d1 create b3links-db --local
 npx wrangler d1 execute b3links-db --local --file=./schema.sql
 npx wrangler dev
 ```
