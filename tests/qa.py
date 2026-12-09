@@ -140,6 +140,10 @@ with sync_playwright() as p:
     pg.click('#qpng');pg.wait_for_timeout(500)
     types=pg.evaluate('navigator.clipboard.read().then(i=>i.map(x=>x.types.join(",")))')
     chk('Copy PNG -> image/png on clipboard',types and 'image/png' in types[0],types)
+    with pg.expect_download() as info: pg.click('#qsvgdl')
+    chk('Download SVG creates a named file',info.value.suggested_filename=='b3links-qr.svg',info.value.suggested_filename)
+    with pg.expect_download() as info: pg.click('#qpngdl')
+    chk('Download PNG creates a named file',info.value.suggested_filename=='b3links-qr.png',info.value.suggested_filename)
     # capacity limits
     pg.fill('#qi','x'*700);pg.wait_for_timeout(200);chk('QR 700 ASCII chars renders',pg.locator('#qp svg').count()==1)
     pg.fill('#qi','\u4e2d'*700);pg.wait_for_timeout(300);chk('QR 700 CJK chars (2100 bytes) renders',pg.locator('#qp svg').count()==1,pg.inner_text('#qp')[:50])
@@ -158,7 +162,7 @@ with sync_playwright() as p:
     chk('Preview empty -> placeholders',pg.inner_text('#pvt')=='Title' and pg.inner_text('#pvx')=='Description')
     # ---- landing form
     pg.goto(URL+'#top');pg.wait_for_timeout(300)
-    for v,exp in [('','Enter a link to shorten.'),('javascript:alert(1)','Only http and https links are allowed.'),('ftp://x.com/a','Only http and https links are allowed.'),('https://user:pw@example.com','Links with embedded credentials are not allowed.'),('localhost','Enter a full domain, such as example.com.'),('http://','That does not look like a valid link.'),('example.com','The link service is not connected yet. It arrives in Phase 2, so no link was created.')]:
+    for v,exp in [('','Enter a link to shorten.'),('javascript:alert(1)','Only http and https links are allowed.'),('ftp://x.com/a','Only http and https links are allowed.'),('https://user:pw@example.com','Links with embedded credentials are not allowed.'),('localhost','Enter a full domain, such as example.com.'),('http://','That does not look like a valid link.'),('example.com','The link service is temporarily unavailable. Please try again later.')]:
         pg.fill('#url',v);pg.click('#go');pg.wait_for_timeout(300)
         chk(f'hero form "{v}"',pg.inner_text('#msg')==exp,pg.inner_text('#msg'))
     chk('hero: no fake short link shown',not vis('#res'))
